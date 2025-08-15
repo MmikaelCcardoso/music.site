@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Earned It Lyric Animation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="text-slide">'Cause girl, you're perfect</div>
+        <div class="text-slide">(girl, you're perfect)</div>
+        <div class="text-slide">You're always worth it</div>
+        <div class="text-slide">(always worth it)</div>
+        <div class="text-slide">And you deserve it</div>
+        <div class="text-slide">(and you deserve it)</div>
+        <div class="text-slide">The way you work it</div>
+        <div class="text-slide">(the way you work it)</div>
+
+        <!-- Player de vídeo oculto (só áudio) -->
+    <video id="videoPlayer" class="audio-player" loop>
+        <source src="audio1.mp4" type="video/mp4">
+        Seu navegador não suporta o elemento de vídeo.
+      </video>
+    </div>
+    <button id="restartButton" class="restart-button">Recomeçar música</button>
+
+    <script>
+        const videoPlayer = document.getElementById('videoPlayer');
+        const avisoAudio = document.getElementById('avisoAudio');
+        const button = document.getElementById('restartButton');
+        const slides = document.querySelectorAll('.text-slide');
+
+        // Função para tentar reproduzir o áudio
+        function tentarReproduzir() {
+            videoPlayer.play()
+                .then(() => {
+                    // Esconde o aviso se estiver visível
+                    avisoAudio.style.display = 'none';
+                })
+                .catch(e => {
+                    console.log("Reprodução bloqueada:", e);
+                    // Mostra aviso se o áudio não puder ser reproduzido
+                    avisoAudio.style.display = 'block';
+                });
+        }
+
+        // Tenta reproduzir automaticamente ao carregar
+        window.addEventListener('load', () => {
+            // Aplica animação inicial às letras
+            slides.forEach(slide => slide.classList.add('animate'));
+
+            // Muda o cursor para indicar que a página é clicável
+            document.body.style.cursor = 'pointer';
+
+            // Tenta reproduzir imediatamente (geralmente bloqueado)
+            tentarReproduzir();
+        });
+
+        // Tenta reproduzir quando o usuário clicar em qualquer lugar
+        document.body.addEventListener('click', () => {
+            tentarReproduzir();
+            // Remove o cursor de clique após a primeira interação
+            document.body.style.cursor = '';
+        }, { once: true });
+
+        // Recomeçar música e animação
+        button.addEventListener('click', () => {
+            slides.forEach(slide => {
+                slide.classList.remove('animate');
+                void slide.offsetWidth; // Trigger reflow
+                slide.classList.add('animate');
+            });
+            videoPlayer.currentTime = 0; // Reinicia o vídeo/áudio
+            tentarReproduzir();
+        });
+    </script>
+</body>
+</html>
